@@ -1,27 +1,28 @@
-# AadhaarAssist Ingestion Report
+﻿# AadhaarAssist Ingestion Report
 
-<!-- AUTO-GENERATED:START -->
+<!-- generated:start -->
 ## Database statistics
 
 | Metric | Value |
 |---|---:|
-| Documents | 24 |
-| Pages | 126 |
-| Estimated whitespace-separated tokens | 41,745 |
-| Failed ingestion items (dead-letter) | 0 |
+| Documents | 22 |
+| Pages | 2 |
+| Estimated whitespace-separated tokens | 504 |
+| Failed ingestion items (dead-letter) | 6 |
 | Parse failures | 1 |
-| LLM calls | 125 |
-| Total estimated LLM cost (INR) | INR 1.0028 |
+| LLM calls | 130 |
+| Total estimated LLM cost (INR) | INR 1.0501 |
 
 ## Ingestion item statuses
 
 | Status | Count |
 |---|---:|
-| done | 4 |
+| done | 6 |
+| failed | 6 |
 
-_Report generated: 2026-11-27T14:13:32+05:30_
+_Report generated: 2026-11-30T10:21:24+05:30_
 
-<!-- AUTO-GENERATED:END -->
+<!-- generated:end -->
 
 ## What I learnt
 

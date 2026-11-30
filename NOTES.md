@@ -1,7 +1,7 @@
-
+﻿
 # Engineering notes: AadhaarAssist
 
-## D03 · PostgreSQL
+## D03 Â· PostgreSQL
 
 ### Migrations (upgrade, downgrade, upgrade)
 
@@ -46,7 +46,7 @@ The table contains only a small number of rows, so reading the whole table can b
 
 When the table becomes larger and the query is selective enough that using the index is estimated to be cheaper.
 
-## D04 · Docker, Compose and tests
+## D04 Â· Docker, Compose and tests
 
 ### The image
 
@@ -80,9 +80,9 @@ migrate ... exited with code 0
 ### Breaking the database on purpose
 
 ```text
-db stopped: /health → Application is running (HTTP 200)
-db stopped: /ready  → Database unavailable (HTTP 503)
-db started: /ready  → Application is ready (HTTP 200)
+db stopped: /health â†’ Application is running (HTTP 200)
+db stopped: /ready  â†’ Database unavailable (HTTP 503)
+db started: /ready  â†’ Application is ready (HTTP 200)
 ```
 
 Why should a load balancer stop sending traffic here but not restart the app?
@@ -92,10 +92,10 @@ The load balancer should stop sending traffic when the database is unavailable b
 ### Tests and coverage
 
 ```text
-uv run poe test              → 16 passed, 7 skipped
-uv run poe test-integration  → 7 passed
-coverage TOTAL, unit only    → approximately 83%
-coverage TOTAL, with integration tests → <actual coverage percentage>
+uv run poe test              â†’ 16 passed, 7 skipped
+uv run poe test-integration  â†’ 7 passed
+coverage TOTAL, unit only    â†’ approximately 83%
+coverage TOTAL, with integration tests â†’ <actual coverage percentage>
 ```
                              252     32     85%
 
@@ -104,14 +104,14 @@ coverage TOTAL, with integration tests → <actual coverage percentage>
 
 Two files or lines my coverage report says are never run, and whether they matter:
 
-src\aadhaarassist\db\repository.py – Lines 16, 29-39, 44, 54-81 and 84-85 are uncovered. These include repository code paths that deserve further testing.
+src\aadhaarassist\db\repository.py â€“ Lines 16, 29-39, 44, 54-81 and 84-85 are uncovered. These include repository code paths that deserve further testing.
 
-src\aadhaarassist\api\deps.py – Lines 21-22, 26 and 31-36 are uncovered. These dependency code paths should be checked to determine whether they represent important error handling or optional behavior.
+src\aadhaarassist\api\deps.py â€“ Lines 21-22, 26 and 31-36 are uncovered. These dependency code paths should be checked to determine whether they represent important error handling or optional behavior.
 
 Two files or lines my coverage report says are never run, and whether they matter:
 
-1. <File or line from actual coverage report> – Check whether it is an optional error-handling or rarely used code path.
-2. <File or line from actual coverage report> – Check whether it is an optional error-handling or rarely used code path.
+1. <File or line from actual coverage report> â€“ Check whether it is an optional error-handling or rarely used code path.
+2. <File or line from actual coverage report> â€“ Check whether it is an optional error-handling or rarely used code path.
 
 
 
@@ -169,7 +169,7 @@ The deployment process is automated using GitHub Actions and Render, reducing ma
 
 
 
-## D06 · Collecting the corpus
+## D06 Â· Collecting the corpus
 
 - Start target: FAQs + document list + regulations.
 - Collected today: 1 UIDAI PDF (Aadhaar Handbook 2026), approximately 18.35 MB. Page count to be measured using `scripts/dataset_report.py`.
@@ -208,7 +208,8 @@ The direct URL for Aadhaar (Enrolment and Update) First Amendment Regulations, 2
 ### D06 Summary
 
 Implemented the AadhaarAssist corpus collection pipeline with four collection methods: URL list, Git repository, sitemap and manual download. The downloader checks robots.txt, uses a maximum concurrency of four requests, applies a delay between requests to the same host, retries temporary failures and records completed downloads in a JSONL manifest. The Aadhaar Handbook 2026 was successfully downloaded from UIDAI. FAQ, supporting document list and regulations collection, dataset reporting, capacity estimates and complete kill-and-resume verification remain to be finished.
-### D07 · Parser comparison
+<!-- parsers:start -->
+### D07 Â· Parser comparison
 
 | File | Parser | Pages | Characters | Tables | Seconds | Result |
 |---|---|---:|---:|---:|---:|---|
@@ -228,9 +229,9 @@ Implemented the AadhaarAssist corpus collection pipeline with four collection me
 | aadhaar-enrolment-and-update-first-amendment-regulations-202-31d36716.pdf | PyMuPDF | More text and 31 tables; pypdf is faster |
 | slow-a08b411f.pdf | Tie | Both correctly reject the intentionally corrupt test PDF |
 
-### D07 · Parsing my corpus
+### D07 Â· Parsing my corpus
 
-- Files in the manifest: 5 · parsed: 4 · failed: 1 · pages in Postgres: 126
+- Files in the manifest: 5 Â· parsed: 4 Â· failed: 1 Â· pages in Postgres: 126
 - Parsing coverage: 80% of all manifest files, or 100% of valid UIDAI source files.
 - Parsed documents: Aadhaar Handbook (68 pages), UIDAI FAQ (1 page), List of Supporting Documents (22 pages), Aadhaar Regulations (35 pages).
 
@@ -264,7 +265,8 @@ The D07 handout referenced `scripts/compare_parsers.py`, but that file was missi
 
 The D07 handout referenced `scripts/compare_parsers.py`, but that file was missing. I created it using the existing PyMuPDF and pypdf parser functions. I compared both parsers on all available PDFs and recorded the results above.
 
-### D07 · Parser comparison
+<!-- parsers:start -->
+### D07 Â· Parser comparison
 
 | File | Parser | Pages | Characters | Tables | Seconds | Result |
 |---|---|---:|---:|---:|---:|---|
@@ -278,7 +280,7 @@ The D07 handout referenced `scripts/compare_parsers.py`, but that file was missi
 | File | Verdict | Reason |
 |---|---|---|
 
-# D08 · LLM Gateway — Day 1 Results
+# D08 Â· LLM Gateway â€” Day 1 Results
 
 ## 1. Provider configuration
 
@@ -325,7 +327,7 @@ The D07 handout referenced `scripts/compare_parsers.py`, but that file was missi
 
 - **A detail it got wrong or invented:**
   - Actual example: Not recorded.
-  - Expected format: Question → Model's answer → Verified truth.
+  - Expected format: Question â†’ Model's answer â†’ Verified truth.
 
 - **Off-topic question:**
   - Actual response: Not recorded.
@@ -342,7 +344,7 @@ Repeated runs of `uv run python scripts/llm_ping.py` showed:
 | Provider | Result | Observed response time |
 |---|---|---:|
 | Gemini | Initially failed with ReadTimeout / HTTP 503 | Unavailable during those attempts |
-| Groq | Successful | 639–1433 ms |
+| Groq | Successful | 639â€“1433 ms |
 | Gemini (later attempt) | Successful | 2409 ms |
 | Groq (same later attempt) | Successful | 1192 ms |
 
@@ -355,7 +357,7 @@ Repeated runs of `uv run python scripts/llm_ping.py` showed:
 - With the primary broken, provider: **Gemini (primary failed)**
 - Fallback: **Groq (`openai/gpt-oss-20b`)**
 - First words after: **Not measured through the application gateway**
-- Question at which `llm call gemini … error` stopped appearing: **Not measured**
+- Question at which `llm call gemini â€¦ error` stopped appearing: **Not measured**
 
 **Expected behaviour:** When Gemini fails after the configured retry attempts, the gateway should switch to Groq. The circuit breaker should reduce repeated calls to an unhealthy primary provider.
 
@@ -370,7 +372,7 @@ Repeated runs of `uv run python scripts/llm_ping.py` showed:
 - Fallbacks: Not measured
 - Cost: Not measured
 - Average cost per answered question: Not measured
-- Day 1 cost target: **Under ₹0.50 per answered question**
+- Day 1 cost target: **Under â‚¹0.50 per answered question**
 
 **Expected output:** The usage endpoint should return today's call count, errors, fallback count, token usage and total estimated cost in INR.
 
@@ -438,7 +440,7 @@ Commands executed successfully:
 
 **Final status:** The gateway-related unit tests pass, linting and formatting checks pass, the database migration was applied, and the local FastAPI development server started successfully. Provider latency, live URL latency, Tamil token comparison, fallback timing and usage costs still need to be measured.
 
-## D09 · Prompt versions compared
+## D09 Â· Prompt versions compared
 
 <!-- prompts:start -->
 
@@ -451,13 +453,13 @@ Commands executed successfully:
 
 <!-- prompts:end -->
 
-## D09 · Prompts and structured output
+## D09 Â· Prompts and structured output
 
 - **My best router prompt:** `classify_v4` with **20/20 (100%)**. Versions v2, v3 and v4 all achieved 20/20.
 - **What I changed in v4, and what happened to the score:** Added a decision rule explaining that classification must depend on the information required to answer the question, not just keywords. It clarified the difference between document-based questions, live/personal questions and unrelated questions. The score remained 20/20.
 - **The question my best version still gets wrong (line, wanted, got), and why I think so:** None in the 20-question test set. Best version achieved 100%.
 - **A label in my test set that I changed after seeing the results:** None.
-- **Input tokens per question:** v1 — exact average not recorded here; best version — exact average not recorded here. v1 achieved 65%, while v4 achieved 100% (+35 percentage points). The extra accuracy is worth the additional prompt instructions, although token cost should also be considered.
+- **Input tokens per question:** v1 â€” exact average not recorded here; best version â€” exact average not recorded here. v1 achieved 65%, while v4 achieved 100% (+35 percentage points). The extra accuracy is worth the additional prompt instructions, although token cost should also be considered.
 
 ## My contract (DocMeta)
 
@@ -467,7 +469,7 @@ Commands executed successfully:
 
 ## Extraction run
 
-- **Prompt version:** `extract_v1` · **Documents:** 4 OK, 1 repaired, 0 failed (out of 4 parsed). The repaired record is included in the successful records.
+- **Prompt version:** `extract_v1` Â· **Documents:** 4 OK, 1 repaired, 0 failed (out of 4 parsed). The repaired record is included in the successful records.
 - **Not finished? Why, and how many are left:** The first run stopped because Gemini's circuit breaker was open and Groq returned HTTP 429 rate-limit errors. I waited and reran the same command. Extraction subsequently completed; the final run reported `pending=0`.
 - **Most common failure reason, and what I did about it:** The model initially returned a response without a valid JSON object. The repair mechanism retried with the validation error. I also waited for provider rate limits to recover before continuing.
 - **A record that was valid but wrong:** The supporting-documents PDF (`f-07e1d5ff18a56ac8e565`) produced a `valid_documents` list containing only seven entries, even though the source PDF contains 41 tables. This is a possible incomplete extraction that needs checking against the original document.
@@ -477,7 +479,7 @@ Commands executed successfully:
 
 The extraction process stopped because Gemini became unavailable through its circuit breaker and Groq returned a 429 rate-limit error. Instead of resetting the extraction or deleting completed records, I waited for the limits to recover and ran the same command again. The script resumed pending records, used its repair mechanism for invalid JSON, and eventually completed with zero pending and zero failed records.
 
-# D10 · Queue and worker
+# D10 Â· Queue and worker
 
 - First run: **1 document queued**, finished in **34.9 s**. Done **1**, skipped **0**, failed **0**.
 - Pace: **34.9 s per document** (INGEST_RPM = **not verified**, INGEST_CONCURRENCY = **not verified**).
@@ -511,3 +513,65 @@ The extraction process stopped because Gemini became unavailable through its cir
 ## One thing that went wrong today, and how I fixed it
 
 My Docker Compose file had incorrect YAML indentation, which caused Docker Compose validation errors. I replaced the complete `docker-compose.yml` with correctly structured service definitions and verified it using `docker compose config --quiet`. I also found that my integration tests were configured to use Neon instead of the local test database, so I started setting up the local `app_test` database to avoid accidentally running tests against the production database.
+
+
+<!-- parsers:start -->
+### D07 Â· Parser comparison
+
+| File | Parser | Pages | Characters | Tables | Seconds | Result |
+|---|---|---:|---:|---:|---:|---|
+| lr-aadhaar-handbook-2026-42a8ffe4.pdf | PyMuPDF | 68 | 140424 | 5 | 17.29 | OK |
+| lr-aadhaar-handbook-2026-42a8ffe4.pdf | pypdf | 68 | 105149 | 0 | 16.21 | OK |
+| list-of-supporting-document-for-aadhaar-enrolment-and-update-b3619c7f.pdf | PyMuPDF | 22 | 63585 | 41 | 12.22 | OK |
+| list-of-supporting-document-for-aadhaar-enrolment-and-update-b3619c7f.pdf | pypdf | 22 | 51990 | 0 | 1.88 | OK |
+| aadhaar-enrolment-and-update-first-amendment-regulations-202-31d36716.pdf | PyMuPDF | 35 | 95273 | 31 | 7.16 | OK |
+| aadhaar-enrolment-and-update-first-amendment-regulations-202-31d36716.pdf | pypdf | 35 | 67574 | 0 | 2.20 | OK |
+
+| File | Verdict | Reason |
+|---|---|---|
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 6 | 6 |
+| Chunks | 228 | 361 |
+| Parents (bigger context) | 0 | 47 |
+| Tokens in all chunks | 89,315 | 78,413 |
+| Smallest | 86 | 1 |
+| 10% are below | 394 | 13 |
+| Median | 399 | 123 |
+| 90% are below | 399 | 471 |
+| Largest | 399 | 2,637 |
+| Tiny (under 20 tokens) | 0 | 64 |
+| Over the limit | 0 | 58 |
+| Exact duplicates | 5 | 21 |
+| Document with most chunks | Aadhaar (45%) | Aadhaar (56%) |
+| of kind `list` | 0 | 1 |
+| of kind `table` | 0 | 65 |
+| of kind `text` | 228 | 295 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49                                0
+      50-99                                1
+    100-199 #                              4
+    200-299                                0
+    300-399 ############################## 223
+    400-599                                0
+    600-999                                0
+      1000+                                0
+structure
+       0-49 ############################## 108
+      50-99 #################              60
+    100-199 ################               56
+    200-299 #########                      32
+    300-399 #############                  46
+    400-599 ###########                    38
+    600-999 ####                           15
+      1000+ ##                             6
+```
+<!-- chunks:end -->
