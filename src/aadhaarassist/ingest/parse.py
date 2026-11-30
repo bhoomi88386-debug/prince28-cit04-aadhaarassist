@@ -160,38 +160,83 @@ def _open_pdf(path: Path) -> pymupdf.Document:
     return doc
 
 
+def _table_markdown_is_plausible(page: pymupdf.Page, table) -> bool:
+    """Reject table detections whose Markdown greatly expands the original text."""
+    bbox = pymupdf.Rect(table.bbox)
+    raw_parts = []
+
+    for block in page.get_text("dict")["blocks"]:
+        if block["type"] != 0:
+            continue
+        if not bbox.intersects(pymupdf.Rect(block["bbox"])):
+            continue
+
+        for line in block["lines"]:
+            text = "".join(span["text"] for span in line["spans"]).strip()
+            if text:
+                raw_parts.append(text)
+
+    raw_length = len("\n".join(raw_parts))
+    if raw_length == 0:
+        return False
+
+    markdown_length = len(table.to_markdown())
+    return markdown_length / raw_length <= 2.0
+
+
 def parse_pdf_pymupdf(path: Path) -> ParsedDoc:
     doc = _open_pdf(path)
     body = _body_size(doc)
     texts, chars = [], 0
+
     for page in doc:
         # Looking for tables is slow, so only do it on pages that have ruled lines at all.
-        tables = list(page.find_tables().tables) if len(page.get_cdrawings()) >= 4 else []
+        detected = list(page.find_tables().tables) if len(page.get_cdrawings()) >= 4 else []
+        accepted = {
+            i for i, table in enumerate(detected) if _table_markdown_is_plausible(page, table)
+        }
+
         used: set[int] = set()
         out: list[str] = []
+
         for block in page.get_text("dict")["blocks"]:
             if block["type"] != 0:
                 continue  # an image
+
             rect = pymupdf.Rect(block["bbox"])
-            inside = next((i for i, t in enumerate(tables) if rect.intersects(t.bbox)), None)
-            if inside is not None:
-                if inside not in used:  # write the whole table once, as Markdown
+            inside = next(
+                (i for i, table in enumerate(detected) if rect.intersects(table.bbox)),
+                None,
+            )
+
+            if inside is not None and inside in accepted:
+                if inside not in used:
                     used.add(inside)
-                    out.append("\n" + tables[inside].to_markdown().strip() + "\n")
+                    out.append("\n" + detected[inside].to_markdown().strip() + "\n")
                 continue
+
+            # Rejected table detections fall through to ordinary text extraction.
             for line in block["lines"]:
                 text = "".join(span["text"] for span in line["spans"]).strip()
                 if not text:
                     continue
+
                 size = max(span["size"] for span in line["spans"])
                 bold = all(span["flags"] & 16 for span in line["spans"])
                 level = _heading_level(text, size, bold, body)
                 out.append(f"{'#' * level} {text}" if level else text)
                 chars += len(text)
-            out.append("")  # blank line between blocks
+
+            out.append("")
+
         texts.append("\n".join(out))
+
     if chars < MIN_CHARS_PER_PAGE * len(texts):
-        raise ParseError("no_text_layer", f"{chars} characters on {len(texts)} pages: needs OCR")
+        raise ParseError(
+            "no_text_layer",
+            f"{chars} characters on {len(texts)} pages: needs OCR",
+        )
+
     return finish("pymupdf", "pdf", (doc.metadata or {}).get("title") or "", texts)
 
 
