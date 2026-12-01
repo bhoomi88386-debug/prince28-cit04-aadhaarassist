@@ -41,3 +41,20 @@ Assumptions: 4 characters per token, 400-token chunks, 768-dimension embeddings 
 
 4. If the planned 1,200-page corpus grows 10 times, it will reach approximately 12,000 pages, 5.8 million tokens and 16,580 chunks.
    Estimated embedding cost will be about $1 (Rs 95), with approximately 50 MB of vector storage, 30 MB of text storage and 2.08 GB of raw files.
+
+## Vectors (Day 12)
+
+<!-- vectors:start -->
+Measured today: 361 chunks from 128 pages = 2.8 chunks per page, 78,413 tokens.
+
+| | Today | Full target (1,200 pages) |
+|---|---|---|
+| Chunks | 361 | 3,384 |
+| Vectors at 768 numbers | 1.1 MB | 10.4 MB |
+| The same at 3072 numbers | 4.4 MB | 41.6 MB |
+| The same at 256 numbers | 0.4 MB | 3.5 MB |
+| Embedding everything once, list price | Rs 1.12 | Rs 10.48 |
+
+Rule: memory = chunks x numbers per vector x 4 bytes. Allow the same again for the index.
+For 1,000,000 chunks at 768 numbers: 3.1 GB of vectors.
+<!-- vectors:end -->

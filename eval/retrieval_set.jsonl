@@ -1,0 +1,10 @@
+﻿{"q":"Which documents are valid proof of address for Aadhaar update?","expect":[{"doc":"list-of-supporting-document-for-aadhaar-enrolment-and-update"}]}
+{"q":"How many times can the name in Aadhaar be updated?","expect":[{"doc":"aadhaar-enrolment-and-update-first-amendment-regulations"}]}
+{"q":"What is the fee for a biometric update?","expect":[{"doc":"lr-aadhaar-handbook-2026"}]}
+{"q":"A 70-year-old woman in Kallakurichi wants to correct her date of birth and update her address after moving to her son's house; she has no birth certificate. What documents can she use and what are the limits?","expect":[{"doc":"list-of-supporting-document-for-aadhaar-enrolment-and-update"},{"doc":"aadhaar-enrolment-and-update-first-amendment-regulations"},{"doc":"lr-aadhaar-handbook-2026"}]}
+{"q":"Compare online self-service update and updating at an enrolment centre.","expect":[{"doc":"lr-aadhaar-handbook-2026"}]}
+{"q":"Is this person's Aadhaar linked to their bank account?","expect":[]}
+{"q":"How many times can a name be updated?","expect":[{"doc":"aadhaar-enrolment-and-update-first-amendment-regulations"}]}
+{"q":"How many times can date of birth be updated?","expect":[{"doc":"aadhaar-enrolment-and-update-first-amendment-regulations"}]}
+{"q":"What is the process for updating Aadhaar details?","expect":[{"doc":"lr-aadhaar-handbook-2026"}]}
+{"q":"Can an Aadhaar update be completed online?","expect":[{"doc":"lr-aadhaar-handbook-2026"}]}

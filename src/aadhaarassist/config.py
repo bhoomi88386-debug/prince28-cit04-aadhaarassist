@@ -23,6 +23,13 @@ class Settings(BaseSettings):
     llm_primary_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
     llm_fallback_base_url: str = "https://api.groq.com/openai/v1"
     llm_timeout_seconds: float = 30.0
+    # Embeddings (Day 12).
+    embed_model: str = "gemini-embedding-001"
+    embed_dims: int = 768
+    embed_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
+    embed_api_key: str = ""
+    embed_batch: int = 16
+    embed_tpm: int = 25000
     usd_inr: float = 95.0  # rupees per US dollar, for cost estimates
     prompts_dir: Path = Path("prompts")
 
