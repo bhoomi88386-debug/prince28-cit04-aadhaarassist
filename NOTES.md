@@ -575,3 +575,49 @@ structure
       1000+ ##                             6
 ```
 <!-- chunks:end -->
+**Table spot-check — document 35, pages 9–11**
+
+- **Fixed strategy:** chunks 613–617 split the acceptable-documents table into multiple 395–399-token chunks. Some rows and table headings are separated across chunk boundaries, making the PoA column harder to interpret independently.
+- **Structure strategy:** chunks 355, 357 and 359 preserve the table by page, including the column headings and document rows. However, their sizes are 573, 577 and 603 tokens, exceeding the configured 400-token target.
+- **Decision:** Structure is better for this table because preserving the relationship between document names and the PoA column is more important than enforcing a strict token limit.
+- **Issue observed:** Structure also produces repeated 13-token heading-only chunks (IDs 354, 356 and 358). These add noise and should ideally be filtered during chunk creation.
+### D11 · My decision
+
+#### 10 spot checks
+
+| Strategy | Chunk ID | Page | Kind | Tokens | Observation |
+|---|---:|---:|---|---:|---|
+| structure | 275 | 11 | text | 261 | Hindi table rows; table context is not easy to interpret independently |
+| structure | 282 | 18 | table | 700 | Large table chunk; duplicated column/content makes interpretation harder |
+| structure | 304 | 29 | table | 452 | Table content contains repeated/duplicated headers |
+| structure | 338 | 5 | text | 13 | Repeated document heading only; too small to be useful |
+| structure | 352 | 8 | text | 326 | Explanatory notes preserve context for PoI, PoA, PoR and PDB |
+| fixed | 524 | 3 | text | 399 | Hindi content; section boundary/context is unclear |
+| fixed | 552 | 22 | text | 399 | Contains Hindi content and the beginning of the next section |
+| fixed | 608 | 7 | text | 394 | Table content has repeated headers and fragmented columns |
+| fixed | 628 | 16 | text | 355 | Scanned-form table is badly fragmented, with letters split across cells |
+| fixed | 630 | 17 | text | 399 | Instructions and sample table are mixed in one chunk |
+
+#### Question 1 — Proof of Address
+
+Question: Which documents are valid proof of address for Aadhaar update?
+
+- **Structure:** chunks 355 (page 9), 357 (page 10) and 359 (page 11) preserve the List IV table with its PoA column heading and document rows.
+- **Fixed:** chunks 613–617 (pages 9–11) split the same table into multiple chunks, sometimes separating rows and headings.
+- **Better result:** Structure, because the relationship between the document name and the PoA column is easier to understand when table context is preserved.
+
+#### My strategy decision
+
+I chose **structure chunking** because it preserves meaningful document sections and tables. The spot checks showed that fixed chunking can split tables, mix section boundaries and separate important headings from their rows. Structure chunking keeps the PoA table context together, which is important for accurate AadhaarAssist answers and citations.
+
+The statistics also support this choice: structure produced 361 chunks with a median of 123 tokens, compared with 228 fixed chunks with a median of 399 tokens. Structure had 65 table chunks, while fixed had no separately identified table chunks.
+
+However, structure produced 64 tiny chunks under 20 tokens, 58 chunks over the 400-token target and 21 exact duplicates. Fixed produced no tiny or over-limit chunks and 5 exact duplicates. I will address repeated heading-only chunks and review oversized tables as future improvements.
+
+#### Chunk-size decision
+
+I chose **400 tokens with 60 tokens of overlap** as the target configuration. This provides a manageable amount of context for retrieval while allowing some continuity between adjacent fixed chunks. Structure chunks may exceed 400 tokens when preserving a complete table or meaningful section is more important than enforcing a strict size limit. I will monitor oversized tables and tiny heading-only chunks.
+
+#### Issue found and fix
+
+A major issue was that fixed chunking split the List IV Proof of Address table across several chunks. This separated some document rows from their column headings and made the PoA information harder to interpret. Structure chunking improved this by retaining the table as a table chunk with its headings and rows. A remaining issue is repeated 13-token heading-only chunks in the structure output; these should be filtered during chunk generation.
