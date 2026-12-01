@@ -621,3 +621,28 @@ I chose **400 tokens with 60 tokens of overlap** as the target configuration. Th
 #### Issue found and fix
 
 A major issue was that fixed chunking split the List IV Proof of Address table across several chunks. This separated some document rows from their column headings and made the PoA information harder to interpret. Structure chunking improved this by retaining the table as a table chunk with its headings and rows. A remaining issue is repeated 13-token heading-only chunks in the structure output; these should be filtered during chunk generation.
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---|---|---|---|---|---|---|
+| gemini-embedding-001 @ 768 | 67% | 0.57 | 361 | 1.1 | 166 | 0.76 | 0.69 |
+| gemini-embedding-2 @ 768 | 67% | 0.71 | 361 | 1.1 | 139 | 0.80 | 0.70 |
+
+Rank of the first right chunk for every question (- = not in the top 20):
+
+| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 |
+|---|---|---|---|
+| 1 | Which documents are valid proof of address for Aadhaar update? | 2 | 1 |
+| 2 | How many times can the name in Aadhaar be updated? | 10 | 9 |
+| 3 | What is the fee for a biometric update? | 1 | 1 |
+| 4 | A 70-year-old woman in Kallakurichi wants to correct her date of birth | 1 | 1 |
+| 5 | Compare online self-service update and updating at an enrolment centre | 13 | 1 |
+| 6 | How many times can a name be updated? | 4 | 6 |
+| 7 | How many times can date of birth be updated? | 6 | 9 |
+| 8 | What is the process for updating Aadhaar details? | 1 | 1 |
+| 9 | Can an Aadhaar update be completed online? | 1 | 1 |
+<!-- embeddings:end -->
+
+**Model choice:** I chose `gemini-embedding-001` at 768 dimensions because both models achieved the same Hit@5 of 67% (6 out of 9 answerable questions). Both use the same vector dimensions, but `gemini-embedding-001` has the lower standard paid text-embedding price ($0.15 versus $0.20 per 1 million tokens). Although `gemini-embedding-2` had better MRR and latency in my test, the Hit@5 tie-break rule favours the cheaper model.
