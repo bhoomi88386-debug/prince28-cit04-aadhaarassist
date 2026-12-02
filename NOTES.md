@@ -646,3 +646,23 @@ Rank of the first right chunk for every question (- = not in the top 20):
 <!-- embeddings:end -->
 
 **Model choice:** I chose `gemini-embedding-001` at 768 dimensions because both models achieved the same Hit@5 of 67% (6 out of 9 answerable questions). Both use the same vector dimensions, but `gemini-embedding-001` has the lower standard paid text-embedding price ($0.15 versus $0.20 per 1 million tokens). Although `gemini-embedding-2` had better MRR and latency in my test, the Hit@5 tie-break rule favours the cheaper model.
+
+
+### Cache verification — second embedding run
+
+I ran `uv run python scripts/embed_corpus.py` again to verify that the embedding cache works correctly.
+
+- Model: `gemini-embedding-001`
+- Dimensions: 768
+- Chunking strategy: structure
+- Unique chunk texts: 340
+- Already cached: 340
+- Missing: 0
+
+**Second-run output:**
+
+```text
+embedded=0 tokens=0 requests=0 seconds=2 new_vectors_mb=0.0
+```
+
+The second run generated no new embeddings and made zero API requests. This confirms that previously embedded chunk texts are reused from the embedding cache instead of being sent to the API again.
